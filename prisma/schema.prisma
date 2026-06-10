@@ -1,0 +1,310 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  VISITOR
+  USER
+  EVENT_COORDINATOR
+  ADMIN
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+  COMPLETED
+}
+
+enum RegistrationStatus {
+  REGISTERED
+  WAITLISTED
+  CANCELLED
+  ATTENDED
+}
+
+enum DonationStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum DonationType {
+  ONE_TIME
+  MONTHLY
+  ANNUAL
+}
+
+enum ContactStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum ProgramStatus {
+  ACTIVE
+  INACTIVE
+  UPCOMING
+}
+
+model User {
+  id                String    @id @default(cuid())
+  name              String?
+  email             String    @unique
+  emailVerified     DateTime?
+  password          String?
+  image             String?
+  role              UserRole  @default(USER)
+  bio               String?
+  phone             String?
+  organization      String?
+  jobTitle          String?
+  linkedinUrl       String?
+  instagramUrl      String?
+  isActive          Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  accounts          Account[]
+  sessions          Session[]
+  registrations     EventRegistration[]
+  donations         Donation[]
+  volunteerSignups  VolunteerSignup[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Event {
+  id              String      @id @default(cuid())
+  title           String
+  slug            String      @unique
+  description     String      @db.Text
+  shortDescription String?
+  category        String
+  imageUrl        String?
+  location        String
+  isVirtual       Boolean     @default(false)
+  virtualLink     String?
+  startDate       DateTime
+  endDate         DateTime
+  registrationDeadline DateTime?
+  capacity        Int?
+  currentCount    Int         @default(0)
+  waitlistCount   Int         @default(0)
+  price           Float       @default(0)
+  status          EventStatus @default(DRAFT)
+  isFeatured      Boolean     @default(false)
+  tags            String[]
+  speakerName     String?
+  speakerBio      String?
+  speakerImage    String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  registrations   EventRegistration[]
+}
+
+model EventRegistration {
+  id              String             @id @default(cuid())
+  eventId         String
+  userId          String?
+  firstName       String
+  lastName        String
+  email           String
+  phone           String?
+  organization    String?
+  notes           String?
+  status          RegistrationStatus @default(REGISTERED)
+  checkInTime     DateTime?
+  reminderSent    Boolean            @default(false)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  event           Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user            User?              @relation(fields: [userId], references: [id])
+}
+
+model Program {
+  id              String        @id @default(cuid())
+  title           String
+  slug            String        @unique
+  description     String        @db.Text
+  shortDescription String?
+  imageUrl        String?
+  category        String
+  status          ProgramStatus @default(ACTIVE)
+  impactMetrics   Json?
+  startDate       DateTime?
+  endDate         DateTime?
+  isFeatured      Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  volunteerOpportunities VolunteerOpportunity[]
+}
+
+model VolunteerOpportunity {
+  id          String    @id @default(cuid())
+  programId   String
+  title       String
+  description String    @db.Text
+  commitment  String
+  skills      String[]
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  program     Program   @relation(fields: [programId], references: [id], onDelete: Cascade)
+  signups     VolunteerSignup[]
+}
+
+model VolunteerSignup {
+  id             String               @id @default(cuid())
+  opportunityId  String
+  userId         String?
+  firstName      String
+  lastName       String
+  email          String
+  phone          String?
+  message        String?
+  createdAt      DateTime             @default(now())
+
+  opportunity    VolunteerOpportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  user           User?                @relation(fields: [userId], references: [id])
+}
+
+model Donation {
+  id              String         @id @default(cuid())
+  userId          String?
+  firstName       String
+  lastName        String
+  email           String
+  amount          Float
+  currency        String         @default("USD")
+  type            DonationType   @default(ONE_TIME)
+  status          DonationStatus @default(PENDING)
+  message         String?
+  isAnonymous     Boolean        @default(false)
+  campaignId      String?
+  stripePaymentId String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  user            User?          @relation(fields: [userId], references: [id])
+  campaign        Campaign?      @relation(fields: [campaignId], references: [id])
+}
+
+model Campaign {
+  id          String     @id @default(cuid())
+  title       String
+  description String     @db.Text
+  goal        Float
+  raised      Float      @default(0)
+  imageUrl    String?
+  startDate   DateTime
+  endDate     DateTime?
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  donations   Donation[]
+}
+
+model ContactSubmission {
+  id              String        @id @default(cuid())
+  firstName       String
+  lastName        String
+  email           String
+  phone           String?
+  organization    String?
+  message         String        @db.Text
+  eventInterest   String?
+  status          ContactStatus @default(NEW)
+  notes           String?
+  assignedTo      String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model NewsletterSubscriber {
+  id          String    @id @default(cuid())
+  email       String    @unique
+  firstName   String?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Testimonial {
+  id          String    @id @default(cuid())
+  authorName  String
+  authorTitle String?
+  authorImage String?
+  content     String    @db.Text
+  rating      Int       @default(5)
+  isActive    Boolean   @default(true)
+  isFeatured  Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+}
+
+model Sponsor {
+  id          String    @id @default(cuid())
+  name        String
+  logoUrl     String?
+  websiteUrl  String?
+  tier        String    @default("general")
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+}
+
+model AuditLog {
+  id          String    @id @default(cuid())
+  userId      String?
+  action      String
+  entityType  String?
+  entityId    String?
+  metadata    Json?
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime  @default(now())
+}
