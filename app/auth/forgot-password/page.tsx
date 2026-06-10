@@ -20,48 +20,46 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0015] flex items-center justify-center px-4">
-      <div className="absolute inset-0 bg-hero-gradient" aria-hidden="true" />
-
-      <div className="relative z-10 w-full max-w-md">
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-amber-50/30 flex items-center justify-center px-4">
+      <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-6" aria-label="HER Circle">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-500 flex items-center justify-center shadow-gold">
-              <span className="text-purple-950 font-display font-bold">HC</span>
+            <div className="w-10 h-10 rounded-full bg-rose-700 flex items-center justify-center">
+              <span className="text-white font-display font-bold">HC</span>
             </div>
             <span className="font-display font-bold text-2xl">
-              <span className="text-gradient-gold">HER</span>
-              <span className="text-white/90 ml-1">Circle</span>
+              <span className="text-rose-700">HER</span>
+              <span className="text-gray-900 ml-1">Circle</span>
             </span>
           </Link>
-          <h1 className="font-display font-bold text-3xl text-white mb-2">Reset Password</h1>
-          <p className="text-white/50 text-sm">Enter your email and we&apos;ll send you a reset link</p>
+          <h1 className="font-display font-bold text-3xl text-gray-900 mb-2">Reset Password</h1>
+          <p className="text-gray-500 text-sm">Enter your email and we&apos;ll send you a reset link</p>
         </div>
 
-        <div className="glass rounded-2xl p-8 border border-white/10">
+        <div className="bg-white border border-gray-100 rounded-2xl shadow-sm p-8">
           {sent ? (
             <div className="text-center py-6">
-              <div className="w-16 h-16 rounded-full bg-green-900/30 border border-green-500/30 flex items-center justify-center mx-auto mb-5">
-                <CheckCircle className="w-8 h-8 text-green-400" aria-hidden="true" />
+              <div className="w-16 h-16 rounded-full bg-green-50 border border-green-200 flex items-center justify-center mx-auto mb-5">
+                <CheckCircle className="w-8 h-8 text-green-600" aria-hidden="true" />
               </div>
-              <h2 className="font-semibold text-white text-lg mb-3">Check Your Email</h2>
-              <p className="text-white/50 text-sm mb-6">
-                We sent a password reset link to <span className="text-gold-400">{email}</span>. Check your inbox and follow the instructions.
+              <h2 className="font-semibold text-gray-900 text-lg mb-3">Check Your Email</h2>
+              <p className="text-gray-500 text-sm mb-6">
+                We sent a password reset link to <span className="text-rose-700">{email}</span>. Check your inbox and follow the instructions.
               </p>
-              <Link href="/auth/login" className="text-gold-400 hover:text-gold-300 text-sm font-medium transition-colors">
+              <Link href="/auth/login" className="text-rose-700 hover:text-rose-800 text-sm font-medium transition-colors">
                 ← Back to Sign In
               </Link>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               <div>
-                <label htmlFor="email" className="block text-white/60 text-xs font-medium mb-1.5">Email Address</label>
+                <label htmlFor="email" className="block text-gray-600 text-xs font-medium mb-1.5">Email Address</label>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" aria-hidden="true" />
+                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden="true" />
                   <input
                     id="email"
                     type="email"
-                    className="input-dark pl-10"
+                    className="input-light pl-10"
                     placeholder="jane@example.com"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
@@ -74,10 +72,10 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full font-semibold text-purple-950 bg-gradient-to-r from-gold-400 to-gold-300 hover:shadow-glow-gold hover:-translate-y-0.5 transition-all disabled:opacity-50 shadow-gold"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full font-semibold text-white bg-rose-700 hover:bg-rose-800 transition-colors disabled:opacity-50"
               >
                 {loading ? (
-                  <span className="w-4 h-4 border-2 border-purple-950 border-t-transparent rounded-full animate-spin" aria-hidden="true" />
+                  <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" aria-hidden="true" />
                 ) : (
                   <Send className="w-4 h-4" aria-hidden="true" />
                 )}
@@ -87,8 +85,8 @@ export default function ForgotPasswordPage() {
           )}
         </div>
 
-        <p className="text-center text-white/40 text-sm mt-6">
-          <Link href="/auth/login" className="inline-flex items-center gap-1 text-gold-400/70 hover:text-gold-400 transition-colors">
+        <p className="text-center text-gray-500 text-sm mt-6">
+          <Link href="/auth/login" className="inline-flex items-center gap-1 text-rose-700 hover:text-rose-800 transition-colors">
             <ArrowLeft className="w-3 h-3" aria-hidden="true" />
             Back to Sign In
           </Link>

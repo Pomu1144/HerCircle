@@ -1,184 +1,131 @@
-'use client'
-
-import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+
+const stats = [
+  { value: '500+', label: 'Members' },
+  { value: '50+',  label: 'Events' },
+  { value: '$120K', label: 'Scholarships' },
+  { value: '10+',  label: 'Cities' },
+]
 
 export function HeroSection() {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-
-    let animationId: number
-    let particles: Particle[] = []
-
-    const resize = () => {
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
-    }
-    resize()
-    window.addEventListener('resize', resize)
-
-    class Particle {
-      x: number; y: number; vx: number; vy: number
-      radius: number; opacity: number; color: string
-      constructor() {
-        this.x = Math.random() * canvas!.width
-        this.y = Math.random() * canvas!.height
-        this.vx = (Math.random() - 0.5) * 0.3
-        this.vy = (Math.random() - 0.5) * 0.3
-        this.radius = Math.random() * 1.5 + 0.5
-        this.opacity = Math.random() * 0.6 + 0.1
-        this.color = Math.random() > 0.5 ? '#D4AF37' : '#6D28D9'
-      }
-      update() {
-        this.x += this.vx
-        this.y += this.vy
-        if (this.x < 0 || this.x > canvas!.width) this.vx *= -1
-        if (this.y < 0 || this.y > canvas!.height) this.vy *= -1
-      }
-      draw() {
-        if (!ctx) return
-        ctx.save()
-        ctx.globalAlpha = this.opacity
-        ctx.fillStyle = this.color
-        ctx.beginPath()
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2)
-        ctx.fill()
-        ctx.restore()
-      }
-    }
-
-    for (let i = 0; i < 120; i++) particles.push(new Particle())
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      particles.forEach(p => { p.update(); p.draw() })
-      // Draw connections
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x
-          const dy = particles[i].y - particles[j].y
-          const dist = Math.sqrt(dx * dx + dy * dy)
-          if (dist < 100) {
-            ctx.save()
-            ctx.globalAlpha = (1 - dist / 100) * 0.15
-            ctx.strokeStyle = '#4B1D95'
-            ctx.lineWidth = 0.5
-            ctx.beginPath()
-            ctx.moveTo(particles[i].x, particles[i].y)
-            ctx.lineTo(particles[j].x, particles[j].y)
-            ctx.stroke()
-            ctx.restore()
-          }
-        }
-      }
-      animationId = requestAnimationFrame(animate)
-    }
-    animate()
-
-    return () => {
-      cancelAnimationFrame(animationId)
-      window.removeEventListener('resize', resize)
-    }
-  }, [])
-
   return (
     <section
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center overflow-hidden bg-white"
       aria-label="Hero section"
     >
-      {/* Background */}
-      <div className="absolute inset-0 bg-hero-gradient" aria-hidden="true" />
-      <canvas ref={canvasRef} className="absolute inset-0 z-0" aria-hidden="true" />
+      {/* Warm blush background shape — right half */}
+      <div
+        className="absolute right-0 top-0 h-full w-1/2 bg-rose-50"
+        aria-hidden="true"
+        style={{ clipPath: 'polygon(8% 0, 100% 0, 100% 100%, 0% 100%)' }}
+      />
 
-      {/* Radial glow orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-700/20 rounded-full blur-[100px] animate-pulse" aria-hidden="true" />
-      <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-gold-400/10 rounded-full blur-[80px] animate-float" aria-hidden="true" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-900/10 rounded-full blur-[120px]" aria-hidden="true" />
+      {/* Decorative circle */}
+      <div
+        className="absolute right-[6%] top-1/2 -translate-y-1/2 w-72 h-72 lg:w-96 lg:h-96 rounded-full bg-rose-100 opacity-60"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute right-[12%] top-1/2 -translate-y-1/2 w-48 h-48 lg:w-64 lg:h-64 rounded-full bg-rose-200 opacity-40"
+        aria-hidden="true"
+      />
 
-      {/* Content */}
-      <div className="relative z-10 container-custom text-center px-4">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-gold-400/30 text-gold-400 text-sm font-medium mb-8 animate-fade-up">
-          <Sparkles className="w-4 h-4" aria-hidden="true" />
-          A Registered Nonprofit Organization
-        </div>
+      <div className="container-custom relative z-10 pt-20">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center min-h-[85vh] py-24">
 
-        {/* Headline */}
-        <h1
-          className="font-display font-bold leading-tight mb-6 animate-fade-up"
-          style={{ animationDelay: '0.1s' }}
-        >
-          <span className="block text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white mb-2">
-            Where Ambitious
-          </span>
-          <span className="block text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-gradient-purple italic">
-            Women Rise
-          </span>
-        </h1>
+          {/* Left — content */}
+          <div className="animate-fade-up">
+            {/* Eyebrow */}
+            <p className="text-rose-700 font-semibold text-sm uppercase tracking-[0.2em] mb-8">
+              A Registered Nonprofit Organization
+            </p>
 
-        {/* Subheadline */}
-        <p
-          className="text-lg sm:text-xl md:text-2xl text-white/60 max-w-3xl mx-auto mb-10 leading-relaxed animate-fade-up"
-          style={{ animationDelay: '0.2s' }}
-        >
-          HER Circle is a community of ambitious women, entrepreneurs, and professionals who believe in the power of{' '}
-          <span className="text-gold-400 font-medium">connection</span>,{' '}
-          <span className="text-gold-400 font-medium">collaboration</span>, and{' '}
-          <span className="text-gold-400 font-medium">mutual support</span>.
-        </p>
+            {/* Headline */}
+            <h1 className="font-display font-bold leading-[1.04] text-gray-900 mb-8"
+                style={{ fontSize: 'clamp(3rem, 6vw, 5.5rem)' }}>
+              Where Ambitious<br />
+              <em className="text-rose-700 not-italic">Women Rise</em>
+            </h1>
 
-        {/* CTAs */}
-        <div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up"
-          style={{ animationDelay: '0.3s' }}
-        >
-          <Link
-            href="/auth/register"
-            className="group inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-purple-950 bg-gradient-to-r from-gold-400 to-gold-300 hover:shadow-glow-gold hover:-translate-y-1 transition-all duration-300 text-base shadow-gold"
-          >
-            Join HER Circle
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-          </Link>
-          <Link
-            href="/about"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white border-2 border-white/20 hover:border-purple-500/60 hover:bg-purple-900/30 transition-all duration-300 text-base"
-          >
-            Our Story
-          </Link>
-        </div>
+            {/* Subheading */}
+            <p className="text-gray-500 leading-relaxed mb-12 max-w-xl"
+               style={{ fontSize: 'clamp(1.05rem, 1.5vw, 1.25rem)' }}>
+              HER Circle connects driven women — entrepreneurs, professionals, and leaders — who believe in the power of community, collaboration, and lifting each other up.
+            </p>
 
-        {/* Stats strip */}
-        <div
-          className="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto animate-fade-up"
-          style={{ animationDelay: '0.4s' }}
-          role="list"
-          aria-label="Quick statistics"
-        >
-          {[
-            { value: '500+', label: 'Members' },
-            { value: '50+', label: 'Events Held' },
-            { value: '10+', label: 'Programs' },
-          ].map(stat => (
-            <div key={stat.label} className="text-center" role="listitem">
-              <div className="font-display font-bold text-3xl text-gradient-gold">{stat.value}</div>
-              <div className="text-white/40 text-sm mt-0.5">{stat.label}</div>
+            {/* CTAs */}
+            <div className="flex flex-wrap gap-4 mb-16">
+              <Link
+                href="/auth/register"
+                className="inline-flex items-center gap-3 px-9 py-4 rounded-full bg-rose-700 text-white font-semibold text-base hover:bg-rose-800 transition-colors shadow-sm"
+              >
+                Join HER Circle
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex items-center px-9 py-4 rounded-full border-2 border-gray-200 text-gray-700 font-semibold text-base hover:border-gray-300 hover:bg-gray-50 transition-all"
+              >
+                Our Story
+              </Link>
             </div>
-          ))}
-        </div>
-      </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce" aria-hidden="true">
-        <div className="w-5 h-8 rounded-full border-2 border-white/30 flex items-start justify-center pt-1">
-          <div className="w-1 h-2 bg-gold-400 rounded-full animate-float" />
+            {/* Stats row */}
+            <div
+              className="grid grid-cols-4 gap-0 border-t border-gray-100 pt-10"
+              role="list"
+              aria-label="Quick statistics"
+            >
+              {stats.map((s, i) => (
+                <div
+                  key={s.label}
+                  role="listitem"
+                  className={`pr-8 ${i > 0 ? 'pl-8 border-l border-gray-100' : ''}`}
+                >
+                  <div className="font-display font-bold text-2xl lg:text-3xl text-gray-900 mb-1">{s.value}</div>
+                  <div className="text-gray-400 text-xs uppercase tracking-wider">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right — visual block */}
+          <div className="hidden lg:flex flex-col gap-6 items-end justify-center animate-fade-in">
+            {/* Pull quote card */}
+            <div className="bg-white rounded-3xl shadow-lg p-10 max-w-sm w-full border border-gray-50">
+              <div className="text-4xl text-rose-200 font-display leading-none mb-4">&ldquo;</div>
+              <p className="text-gray-700 text-lg leading-relaxed font-medium mb-6">
+                This community changed the trajectory of my business.
+              </p>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-rose-400 to-rose-700 flex items-center justify-center text-white font-bold text-sm">
+                  SJ
+                </div>
+                <div>
+                  <div className="text-gray-900 text-sm font-semibold">Sarah Johnson</div>
+                  <div className="text-gray-400 text-xs">Founder, Bloom Ventures</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Stat card */}
+            <div className="bg-rose-700 rounded-3xl p-8 max-w-xs w-full text-white">
+              <div className="font-display font-bold text-5xl mb-2">95%</div>
+              <div className="text-rose-200 text-sm font-medium">Member satisfaction rate</div>
+            </div>
+
+            {/* Tag row */}
+            <div className="flex flex-wrap gap-2 max-w-sm justify-end">
+              {['Mentorship', 'Leadership', 'Networking', 'Community', 'Growth'].map(tag => (
+                <span key={tag} className="px-4 py-2 rounded-full bg-white border border-gray-100 text-gray-600 text-sm shadow-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
         </div>
-        <span className="text-white/30 text-xs">Scroll</span>
       </div>
     </section>
   )

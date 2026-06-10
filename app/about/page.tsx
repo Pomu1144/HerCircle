@@ -16,10 +16,10 @@ const values = [
 ]
 
 const team = [
-  { name: 'Dr. Amara Thompson', title: 'Founder & Executive Director', initials: 'AT', color: 'from-purple-600 to-purple-800', bio: 'Serial entrepreneur and women\'s advocate with 15+ years of leadership experience.' },
-  { name: 'Maya Roberts', title: 'Director of Programs', initials: 'MR', color: 'from-gold-400 to-gold-600', bio: 'Expert in community building and professional development programs.' },
-  { name: 'Priya Nair', title: 'Events & Operations Director', initials: 'PN', color: 'from-pink-600 to-purple-700', bio: 'Award-winning event producer with a passion for curating transformative experiences.' },
-  { name: 'Janelle Washington', title: 'Head of Partnerships', initials: 'JW', color: 'from-teal-600 to-purple-700', bio: 'Strategic partnerships expert connecting HER Circle with leading organizations worldwide.' },
+  { name: 'Dr. Amara Thompson', title: 'Founder & Executive Director', initials: 'AT', color: 'from-rose-600 to-rose-800', bio: 'Serial entrepreneur and women\'s advocate with 15+ years of leadership experience.' },
+  { name: 'Maya Roberts', title: 'Director of Programs', initials: 'MR', color: 'from-amber-500 to-amber-700', bio: 'Expert in community building and professional development programs.' },
+  { name: 'Priya Nair', title: 'Events & Operations Director', initials: 'PN', color: 'from-pink-600 to-rose-700', bio: 'Award-winning event producer with a passion for curating transformative experiences.' },
+  { name: 'Janelle Washington', title: 'Head of Partnerships', initials: 'JW', color: 'from-teal-600 to-rose-700', bio: 'Strategic partnerships expert connecting HER Circle with leading organizations worldwide.' },
 ]
 
 const milestones = [
@@ -33,34 +33,30 @@ const milestones = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-[#0a0015]">
+    <div className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden" aria-label="About hero">
-        <div className="absolute inset-0 bg-hero-gradient" aria-hidden="true" />
-        <div className="absolute top-1/3 left-1/4 w-80 h-80 bg-purple-700/20 rounded-full blur-[100px]" aria-hidden="true" />
-        <div className="absolute bottom-1/4 right-1/4 w-60 h-60 bg-gold-400/10 rounded-full blur-[80px]" aria-hidden="true" />
-
-        <div className="container-custom relative z-10 text-center">
-          <p className="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Our Story</p>
-          <h1 className="font-display font-bold text-5xl md:text-7xl text-white mb-6">
-            About <span className="text-gradient-gold italic">HER Circle</span>
+      <section className="relative pt-40 pb-28 bg-gradient-to-br from-rose-50 to-amber-50/30" aria-label="About hero">
+        <div className="container-custom text-center">
+          <p className="text-rose-700 text-sm font-semibold uppercase tracking-widest mb-4">Our Story</p>
+          <h1 className="font-display font-bold text-5xl md:text-7xl text-gray-900 mb-6">
+            About <span className="text-rose-700 italic">HER Circle</span>
           </h1>
-          <p className="text-white/60 text-xl max-w-3xl mx-auto leading-relaxed">
-            We are a community built on the belief that <em className="text-gold-400 not-italic font-medium">success is stronger when women support women</em>. Every connection made here has the power to change lives.
+          <p className="text-gray-600 text-xl max-w-3xl mx-auto leading-relaxed">
+            We are a community built on the belief that <em className="text-rose-700 not-italic font-medium">success is stronger when women support women</em>. Every connection made here has the power to change lives.
           </p>
         </div>
       </section>
 
       {/* Story */}
-      <section className="py-20 relative" aria-label="Our story">
+      <section className="py-32 bg-white" aria-label="Our story">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Who We Are</p>
-              <h2 className="font-display font-bold text-4xl text-white mb-6">
-                A Community Born from <span className="text-gradient-gold">Purpose</span>
+              <p className="text-rose-700 text-sm font-semibold uppercase tracking-widest mb-4">Who We Are</p>
+              <h2 className="font-display font-bold text-4xl text-gray-900 mb-6">
+                A Community Born from <span className="text-rose-700">Purpose</span>
               </h2>
-              <div className="space-y-4 text-white/60 leading-relaxed">
+              <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>HER Circle is a community of ambitious women, entrepreneurs, professionals, and business owners who believe in the power of connection, collaboration, and mutual support.</p>
                 <p>We bring together women who are building businesses, pursuing careers, leading organizations, launching new ideas, and creating meaningful impact in their communities.</p>
                 <p>HER Circle exists to provide a space where women can network, learn, share experiences, and support one another&apos;s personal and professional growth.</p>
@@ -75,10 +71,10 @@ export default function AboutPage() {
                 { icon: Calendar, label: 'Annual Events', value: '20+' },
                 { icon: Award, label: 'Cities Active', value: '10+' },
               ].map(({ icon: Icon, label, value }) => (
-                <div key={label} className="glass rounded-2xl p-6 border border-white/10 card-hover text-center">
-                  <Icon className="w-8 h-8 text-gold-400 mx-auto mb-3" aria-hidden="true" />
-                  <div className="font-display font-bold text-3xl text-gradient-gold mb-1">{value}</div>
-                  <div className="text-white/50 text-sm">{label}</div>
+                <div key={label} className="bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow p-6 text-center">
+                  <Icon className="w-8 h-8 text-rose-700 mx-auto mb-3" aria-hidden="true" />
+                  <div className="font-display font-bold text-3xl text-rose-700 mb-1">{value}</div>
+                  <div className="text-gray-500 text-sm">{label}</div>
                 </div>
               ))}
             </div>
@@ -87,26 +83,25 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-20 relative" aria-label="Mission and vision">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0015] to-[#1a0533]" aria-hidden="true" />
-        <div className="container-custom relative z-10">
+      <section className="py-32 bg-gray-50" aria-label="Mission and vision">
+        <div className="container-custom">
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="glass-dark rounded-3xl p-10 border border-purple-500/30">
-              <div className="w-14 h-14 rounded-2xl bg-purple-700/50 flex items-center justify-center mb-6">
-                <Target className="w-7 h-7 text-gold-400" aria-hidden="true" />
+            <div className="bg-white border border-gray-100 rounded-3xl shadow-sm p-10">
+              <div className="w-14 h-14 rounded-2xl bg-rose-50 flex items-center justify-center mb-6">
+                <Target className="w-7 h-7 text-rose-700" aria-hidden="true" />
               </div>
-              <h2 className="font-display font-bold text-3xl text-white mb-4">Our Mission</h2>
-              <p className="text-white/70 text-lg leading-relaxed">
-                To empower ambitious women by creating a supportive community that fosters <strong className="text-gold-400">business growth</strong>, <strong className="text-gold-400">leadership development</strong>, collaboration, and lasting connections.
+              <h2 className="font-display font-bold text-3xl text-gray-900 mb-4">Our Mission</h2>
+              <p className="text-gray-600 text-lg leading-relaxed">
+                To empower ambitious women by creating a supportive community that fosters <strong className="text-rose-700">business growth</strong>, <strong className="text-rose-700">leadership development</strong>, collaboration, and lasting connections.
               </p>
             </div>
-            <div className="glass-dark rounded-3xl p-10 border border-gold-400/30">
-              <div className="w-14 h-14 rounded-2xl bg-gold-400/20 flex items-center justify-center mb-6">
-                <Eye className="w-7 h-7 text-gold-400" aria-hidden="true" />
+            <div className="bg-white border border-gray-100 rounded-3xl shadow-sm p-10">
+              <div className="w-14 h-14 rounded-2xl bg-amber-50 flex items-center justify-center mb-6">
+                <Eye className="w-7 h-7 text-amber-700" aria-hidden="true" />
               </div>
-              <h2 className="font-display font-bold text-3xl text-white mb-4">Our Vision</h2>
-              <p className="text-white/70 text-lg leading-relaxed">
-                To become a <strong className="text-gold-400">trusted and influential network</strong> where women can grow their businesses, strengthen their leadership, build meaningful relationships, and achieve their ambitions together.
+              <h2 className="font-display font-bold text-3xl text-gray-900 mb-4">Our Vision</h2>
+              <p className="text-gray-600 text-lg leading-relaxed">
+                To become a <strong className="text-rose-700">trusted and influential network</strong> where women can grow their businesses, strengthen their leadership, build meaningful relationships, and achieve their ambitions together.
               </p>
             </div>
           </div>
@@ -114,23 +109,22 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-20 relative" aria-label="Core values">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1a0533] to-[#0a0015]" aria-hidden="true" />
-        <div className="container-custom relative z-10">
-          <div className="text-center mb-14">
-            <p className="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-3">What We Stand For</p>
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-white">
-              Our Core <span className="text-gradient-gold italic">Values</span>
+      <section className="py-32 bg-white" aria-label="Core values">
+        <div className="container-custom">
+          <div className="text-center mb-20">
+            <p className="text-rose-700 text-sm font-semibold uppercase tracking-widest mb-3">What We Stand For</p>
+            <h2 className="font-display font-bold text-4xl md:text-5xl text-gray-900">
+              Our Core <span className="text-rose-700 italic">Values</span>
             </h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {values.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="glass rounded-2xl p-7 border border-white/10 card-hover group">
-                <div className="w-11 h-11 rounded-xl bg-purple-800/50 flex items-center justify-center mb-4 group-hover:bg-gold-400/10 transition-colors">
-                  <Icon className="w-5 h-5 text-gold-400" aria-hidden="true" />
+              <div key={title} className="bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow p-7 group">
+                <div className="w-11 h-11 rounded-xl bg-rose-50 flex items-center justify-center mb-4">
+                  <Icon className="w-5 h-5 text-rose-700" aria-hidden="true" />
                 </div>
-                <h3 className="font-semibold text-white text-lg mb-2">{title}</h3>
-                <p className="text-white/50 text-sm leading-relaxed">{description}</p>
+                <h3 className="font-semibold text-gray-900 text-lg mb-2">{title}</h3>
+                <p className="text-gray-500 text-sm leading-relaxed">{description}</p>
               </div>
             ))}
           </div>
@@ -138,23 +132,23 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="py-20 relative" aria-label="Leadership team">
+      <section className="py-32 bg-gray-50" aria-label="Leadership team">
         <div className="container-custom">
-          <div className="text-center mb-14">
-            <p className="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-3">The People Behind HER Circle</p>
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-white">
-              Leadership <span className="text-gradient-gold italic">Team</span>
+          <div className="text-center mb-20">
+            <p className="text-rose-700 text-sm font-semibold uppercase tracking-widest mb-3">The People Behind HER Circle</p>
+            <h2 className="font-display font-bold text-4xl md:text-5xl text-gray-900">
+              Leadership <span className="text-rose-700 italic">Team</span>
             </h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {team.map(({ name, title, initials, color, bio }) => (
-              <div key={name} className="glass rounded-2xl p-7 border border-white/10 card-hover text-center group">
-                <div className={`w-20 h-20 rounded-full bg-gradient-to-br ${color} flex items-center justify-center text-white font-display font-bold text-2xl mx-auto mb-4 shadow-card`} aria-hidden="true">
+              <div key={name} className="bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow p-7 text-center group">
+                <div className={`w-20 h-20 rounded-full bg-gradient-to-br ${color} flex items-center justify-center text-white font-display font-bold text-2xl mx-auto mb-4`} aria-hidden="true">
                   {initials}
                 </div>
-                <h3 className="font-semibold text-white text-base mb-1 group-hover:text-gold-400 transition-colors">{name}</h3>
-                <p className="text-gold-400/80 text-xs font-medium mb-3">{title}</p>
-                <p className="text-white/40 text-xs leading-relaxed">{bio}</p>
+                <h3 className="font-semibold text-gray-900 text-base mb-1 group-hover:text-rose-700 transition-colors">{name}</h3>
+                <p className="text-rose-700 text-xs font-medium mb-3">{title}</p>
+                <p className="text-gray-400 text-xs leading-relaxed">{bio}</p>
               </div>
             ))}
           </div>
@@ -162,31 +156,30 @@ export default function AboutPage() {
       </section>
 
       {/* Timeline */}
-      <section className="py-20 relative" aria-label="Organization milestones">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0015] to-[#1a0533]" aria-hidden="true" />
-        <div className="container-custom relative z-10">
-          <div className="text-center mb-14">
-            <p className="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-3">Our Journey</p>
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-white">
-              Milestones & <span className="text-gradient-gold italic">Achievements</span>
+      <section className="py-32 bg-white" aria-label="Organization milestones">
+        <div className="container-custom">
+          <div className="text-center mb-20">
+            <p className="text-rose-700 text-sm font-semibold uppercase tracking-widest mb-3">Our Journey</p>
+            <h2 className="font-display font-bold text-4xl md:text-5xl text-gray-900">
+              Milestones &amp; <span className="text-rose-700 italic">Achievements</span>
             </h2>
           </div>
 
           <div className="max-w-3xl mx-auto relative">
             {/* Line */}
-            <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-purple-600 via-gold-400 to-purple-600" aria-hidden="true" />
+            <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-rose-300 via-amber-300 to-rose-300" aria-hidden="true" />
 
             <div className="space-y-10">
               {milestones.map((m, i) => (
                 <div key={m.year} className={`relative flex gap-6 md:gap-0 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
                   {/* Dot */}
-                  <div className="absolute left-6 md:left-1/2 top-6 w-3 h-3 rounded-full bg-gold-400 border-2 border-[#0a0015] -translate-x-1/2 z-10" aria-hidden="true" />
+                  <div className="absolute left-6 md:left-1/2 top-6 w-3 h-3 rounded-full bg-rose-700 border-2 border-white -translate-x-1/2 z-10" aria-hidden="true" />
 
                   <div className={`ml-14 md:ml-0 md:w-1/2 ${i % 2 === 0 ? 'md:pr-10' : 'md:pl-10'}`}>
-                    <div className="glass rounded-2xl p-6 border border-white/10 hover:border-gold-400/30 transition-colors">
-                      <div className="text-gold-400 font-display font-bold text-2xl mb-1">{m.year}</div>
-                      <h3 className="text-white font-semibold text-lg mb-2">{m.title}</h3>
-                      <p className="text-white/50 text-sm leading-relaxed">{m.description}</p>
+                    <div className="bg-white border border-gray-100 rounded-2xl shadow-sm p-6 hover:shadow-md transition-shadow">
+                      <div className="text-rose-700 font-display font-bold text-2xl mb-1">{m.year}</div>
+                      <h3 className="text-gray-900 font-semibold text-lg mb-2">{m.title}</h3>
+                      <p className="text-gray-500 text-sm leading-relaxed">{m.description}</p>
                     </div>
                   </div>
                 </div>

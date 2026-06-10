@@ -8,7 +8,7 @@ import { Providers } from './providers'
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#4B1D95',
+  themeColor: '#9d174d',
 }
 
 export const metadata: Metadata = {

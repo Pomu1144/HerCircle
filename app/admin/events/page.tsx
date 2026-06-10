@@ -20,10 +20,10 @@ type Event = {
 }
 
 const statusColors: Record<string, string> = {
-  PUBLISHED: 'bg-green-900/30 text-green-300 border-green-500/30',
-  DRAFT: 'bg-yellow-900/30 text-yellow-300 border-yellow-500/30',
-  CANCELLED: 'bg-red-900/30 text-red-300 border-red-500/30',
-  COMPLETED: 'bg-white/10 text-white/50 border-white/10',
+  PUBLISHED: 'bg-green-100 text-green-700 border-green-200',
+  DRAFT: 'bg-yellow-100 text-yellow-700 border-yellow-200',
+  CANCELLED: 'bg-red-100 text-red-700 border-red-200',
+  COMPLETED: 'bg-gray-100 text-gray-500 border-gray-200',
 }
 
 export default function AdminEventsPage() {
@@ -76,7 +76,7 @@ export default function AdminEventsPage() {
         </div>
         <Link
           href="/admin/events/new"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-white bg-gradient-to-r from-purple-700 to-purple-600 hover:shadow-glow-purple transition-all text-sm"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-white bg-rose-700 hover:bg-rose-800 transition-all text-sm"
         >
           <Plus className="w-4 h-4" aria-hidden="true" />
           Create Event

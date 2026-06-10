@@ -179,7 +179,7 @@ export default function NewEventPage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full font-semibold text-purple-950 bg-gradient-to-r from-gold-400 to-gold-300 hover:shadow-glow-gold transition-all disabled:opacity-60 text-sm"
+            className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full font-semibold text-white bg-rose-700 hover:bg-rose-800 transition-all disabled:opacity-60 text-sm"
           >
             {loading ? <span className="w-4 h-4 border-2 border-purple-950 border-t-transparent rounded-full animate-spin" aria-hidden="true" /> : <Save className="w-4 h-4" aria-hidden="true" />}
             Create Event

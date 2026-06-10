@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Heart, Users, Building2, Gift, ArrowRight, CheckCircle, Calculator, Star } from 'lucide-react'
+import { Heart, Users, CheckCircle, Calculator, Star } from 'lucide-react'
 import { toast } from '@/components/ui/Toaster'
 
 const donationTiers = [
@@ -35,12 +35,12 @@ function ImpactCalculator() {
   const currentImpact = [...impact].reverse().find(i => amount >= i.threshold) ?? impact[0]
 
   return (
-    <div className="glass rounded-2xl p-8 border border-white/10 max-w-lg mx-auto">
+    <div className="bg-white border border-gray-100 rounded-2xl shadow-sm p-8 max-w-lg mx-auto">
       <div className="flex items-center gap-3 mb-6">
-        <Calculator className="w-6 h-6 text-gold-400" aria-hidden="true" />
-        <h3 className="font-semibold text-white text-lg">Donation Impact Calculator</h3>
+        <Calculator className="w-6 h-6 text-rose-700" aria-hidden="true" />
+        <h3 className="font-semibold text-gray-900 text-lg">Donation Impact Calculator</h3>
       </div>
-      <label htmlFor="donation-amount" className="block text-white/60 text-sm mb-3">
+      <label htmlFor="donation-amount" className="block text-gray-500 text-sm mb-3">
         Move the slider to see your impact
       </label>
       <input
@@ -50,17 +50,17 @@ function ImpactCalculator() {
         max="2000"
         value={amount}
         onChange={e => setAmount(Number(e.target.value))}
-        className="w-full mb-4 accent-gold-400"
+        className="w-full mb-4 accent-rose-700"
         aria-label="Donation amount slider"
       />
       <div className="flex items-center justify-between mb-6">
-        <span className="text-white/40 text-sm">$10</span>
-        <span className="font-display font-bold text-3xl text-gradient-gold">${amount.toLocaleString()}</span>
-        <span className="text-white/40 text-sm">$2,000</span>
+        <span className="text-gray-400 text-sm">$10</span>
+        <span className="font-display font-bold text-3xl text-rose-700">${amount.toLocaleString()}</span>
+        <span className="text-gray-400 text-sm">$2,000</span>
       </div>
-      <div className="glass-dark rounded-xl p-5 border border-gold-400/20 text-center">
-        <p className="text-white/60 text-sm">Your <span className="text-gold-400 font-semibold">${amount.toLocaleString()}</span> donation</p>
-        <p className="text-white font-medium mt-1">{currentImpact.text}</p>
+      <div className="bg-rose-50 rounded-xl p-5 border border-rose-100 text-center">
+        <p className="text-gray-500 text-sm">Your <span className="text-rose-700 font-semibold">${amount.toLocaleString()}</span> donation</p>
+        <p className="text-gray-900 font-medium mt-1">{currentImpact.text}</p>
       </div>
     </div>
   )
@@ -83,39 +83,38 @@ export default function SupportPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0015]">
+    <div className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="relative pt-32 pb-20 overflow-hidden" aria-label="Support us hero">
-        <div className="absolute inset-0 bg-hero-gradient" aria-hidden="true" />
-        <div className="container-custom relative z-10 text-center">
-          <p className="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Make a Difference</p>
-          <h1 className="font-display font-bold text-5xl md:text-7xl text-white mb-6">
-            Support <span className="text-gradient-gold italic">HER Circle</span>
+      <section className="relative pt-40 pb-28 bg-gradient-to-br from-rose-50 to-amber-50/30" aria-label="Support us hero">
+        <div className="container-custom text-center">
+          <p className="text-rose-700 text-sm font-semibold uppercase tracking-widest mb-4">Make a Difference</p>
+          <h1 className="font-display font-bold text-5xl md:text-7xl text-gray-900 mb-6">
+            Support <span className="text-rose-700 italic">HER Circle</span>
           </h1>
-          <p className="text-white/60 text-xl max-w-3xl mx-auto leading-relaxed">
+          <p className="text-gray-600 text-xl max-w-3xl mx-auto leading-relaxed">
             Your support empowers ambitious women to build businesses, develop leadership skills, and create lasting impact in their communities.
           </p>
         </div>
       </section>
 
       {/* Donate */}
-      <section className="py-20 relative" id="donate" aria-label="Donation section">
+      <section className="py-32 bg-white" id="donate" aria-label="Donation section">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div>
-              <p className="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Donate</p>
-              <h2 className="font-display font-bold text-4xl text-white mb-5">
-                Invest in Women&apos;s <span className="text-gradient-gold">Potential</span>
+              <p className="text-rose-700 text-sm font-semibold uppercase tracking-widest mb-4">Donate</p>
+              <h2 className="font-display font-bold text-4xl text-gray-900 mb-5">
+                Invest in Women&apos;s <span className="text-rose-700">Potential</span>
               </h2>
-              <p className="text-white/60 mb-8 leading-relaxed">Every dollar you give goes directly to programs, scholarships, and events that change women&apos;s lives.</p>
+              <p className="text-gray-600 mb-8 leading-relaxed">Every dollar you give goes directly to programs, scholarships, and events that change women&apos;s lives.</p>
 
               {/* Type toggle */}
-              <div className="inline-flex rounded-full glass border border-white/10 p-1 mb-8" role="tablist" aria-label="Donation type">
+              <div className="inline-flex rounded-full bg-gray-100 p-1 mb-8" role="tablist" aria-label="Donation type">
                 {(['ONE_TIME', 'MONTHLY'] as const).map(type => (
                   <button
                     key={type}
                     onClick={() => setDonationType(type)}
-                    className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${donationType === type ? 'bg-purple-700 text-white shadow-purple' : 'text-white/60 hover:text-white'}`}
+                    className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${donationType === type ? 'bg-rose-700 text-white shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
                     role="tab"
                     aria-selected={donationType === type}
                   >
@@ -130,7 +129,7 @@ export default function SupportPage() {
                   <button
                     key={tier.amount}
                     onClick={() => { setSelectedAmount(tier.amount); setCustomAmount('') }}
-                    className={`p-3 rounded-xl text-sm font-semibold transition-all border ${selectedAmount === tier.amount && !customAmount ? 'bg-purple-700 border-purple-500 text-white' : 'glass border-white/10 text-white/70 hover:border-purple-500/50 hover:text-white'}`}
+                    className={`p-3 rounded-xl text-sm font-semibold transition-all border-2 ${selectedAmount === tier.amount && !customAmount ? 'bg-rose-700 border-rose-700 text-white' : 'bg-white border-gray-200 text-gray-700 hover:border-rose-300 hover:text-rose-700'}`}
                     aria-pressed={selectedAmount === tier.amount && !customAmount}
                   >
                     ${tier.amount}
@@ -141,13 +140,13 @@ export default function SupportPage() {
               {/* Custom amount */}
               <div className="flex gap-3 mb-7">
                 <div className="relative flex-1">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 font-semibold" aria-hidden="true">$</span>
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-semibold" aria-hidden="true">$</span>
                   <input
                     type="number"
                     placeholder="Custom amount"
                     value={customAmount}
                     onChange={e => { setCustomAmount(e.target.value); setSelectedAmount(null) }}
-                    className="w-full pl-8 pr-4 py-3 rounded-xl glass border border-white/20 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm"
+                    className="w-full pl-8 pr-4 py-3 rounded-xl bg-white border border-gray-200 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-rose-700/20 focus:border-rose-300 text-sm"
                     min="1"
                     aria-label="Custom donation amount"
                   />
@@ -155,14 +154,14 @@ export default function SupportPage() {
               </div>
 
               <button
-                className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-purple-950 bg-gradient-to-r from-gold-400 to-gold-300 hover:shadow-glow-gold hover:-translate-y-0.5 transition-all duration-300 text-base shadow-gold"
+                className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-white bg-rose-700 hover:bg-rose-800 transition-colors text-base"
                 onClick={() => toast('Thank you! Payment processing coming soon.', 'info')}
               >
                 <Heart className="w-5 h-5" aria-hidden="true" />
                 Donate {donationType === 'MONTHLY' ? 'Monthly' : 'Now'} — ${customAmount || selectedAmount || '100'}
               </button>
 
-              <p className="text-white/30 text-xs mt-3 text-center">HER Circle is a registered 501(c)(3) nonprofit. Your donation may be tax-deductible.</p>
+              <p className="text-gray-400 text-xs mt-3 text-center">HER Circle is a registered 501(c)(3) nonprofit. Your donation may be tax-deductible.</p>
             </div>
 
             <ImpactCalculator />
@@ -171,16 +170,15 @@ export default function SupportPage() {
       </section>
 
       {/* Volunteer */}
-      <section className="py-20 relative" id="volunteer" aria-label="Volunteer signup">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0015] to-[#1a0533]" aria-hidden="true" />
-        <div className="container-custom relative z-10">
+      <section className="py-32 bg-gray-50" id="volunteer" aria-label="Volunteer signup">
+        <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div>
-              <p className="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Volunteer</p>
-              <h2 className="font-display font-bold text-4xl text-white mb-5">
-                Share Your <span className="text-gradient-gold">Expertise</span>
+              <p className="text-rose-700 text-sm font-semibold uppercase tracking-widest mb-4">Volunteer</p>
+              <h2 className="font-display font-bold text-4xl text-gray-900 mb-5">
+                Share Your <span className="text-rose-700">Expertise</span>
               </h2>
-              <p className="text-white/60 mb-8 leading-relaxed">Help us build a stronger community by volunteering your time and talents. We welcome mentors, speakers, event helpers, and more.</p>
+              <p className="text-gray-600 mb-8 leading-relaxed">Help us build a stronger community by volunteering your time and talents. We welcome mentors, speakers, event helpers, and more.</p>
 
               <div className="space-y-3 mb-8">
                 {[
@@ -190,42 +188,42 @@ export default function SupportPage() {
                   'Provide legal, financial, or business expertise',
                   'Join our ambassador program',
                 ].map(item => (
-                  <div key={item} className="flex items-center gap-3 text-white/70 text-sm">
-                    <CheckCircle className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
+                  <div key={item} className="flex items-center gap-3 text-gray-600 text-sm">
+                    <CheckCircle className="w-4 h-4 text-rose-700 shrink-0" aria-hidden="true" />
                     {item}
                   </div>
                 ))}
               </div>
             </div>
 
-            <form onSubmit={handleVolunteerSubmit} className="glass rounded-2xl p-8 border border-white/10 space-y-4">
-              <h3 className="font-semibold text-white text-lg mb-1">Volunteer Application</h3>
+            <form onSubmit={handleVolunteerSubmit} className="bg-white border border-gray-100 rounded-2xl shadow-sm p-8 space-y-4">
+              <h3 className="font-semibold text-gray-900 text-lg mb-1">Volunteer Application</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="vol-name" className="block text-white/60 text-xs font-medium mb-1.5">Full Name</label>
-                  <input id="vol-name" className="input-dark" placeholder="Your name" value={volunteerForm.name} onChange={e => setVolunteerForm({ ...volunteerForm, name: e.target.value })} required />
+                  <label htmlFor="vol-name" className="block text-gray-600 text-xs font-medium mb-1.5">Full Name</label>
+                  <input id="vol-name" className="input-light" placeholder="Your name" value={volunteerForm.name} onChange={e => setVolunteerForm({ ...volunteerForm, name: e.target.value })} required />
                 </div>
                 <div>
-                  <label htmlFor="vol-email" className="block text-white/60 text-xs font-medium mb-1.5">Email</label>
-                  <input id="vol-email" type="email" className="input-dark" placeholder="your@email.com" value={volunteerForm.email} onChange={e => setVolunteerForm({ ...volunteerForm, email: e.target.value })} required />
+                  <label htmlFor="vol-email" className="block text-gray-600 text-xs font-medium mb-1.5">Email</label>
+                  <input id="vol-email" type="email" className="input-light" placeholder="your@email.com" value={volunteerForm.email} onChange={e => setVolunteerForm({ ...volunteerForm, email: e.target.value })} required />
                 </div>
               </div>
               <div>
-                <label htmlFor="vol-interest" className="block text-white/60 text-xs font-medium mb-1.5">Area of Interest</label>
-                <select id="vol-interest" className="input-dark" value={volunteerForm.interest} onChange={e => setVolunteerForm({ ...volunteerForm, interest: e.target.value })} required>
+                <label htmlFor="vol-interest" className="block text-gray-600 text-xs font-medium mb-1.5">Area of Interest</label>
+                <select id="vol-interest" className="input-light" value={volunteerForm.interest} onChange={e => setVolunteerForm({ ...volunteerForm, interest: e.target.value })} required>
                   <option value="">Select an option</option>
                   <option value="mentoring">Mentoring</option>
-                  <option value="workshops">Workshops & Speaking</option>
+                  <option value="workshops">Workshops &amp; Speaking</option>
                   <option value="events">Event Support</option>
                   <option value="admin">Administrative Support</option>
                   <option value="other">Other</option>
                 </select>
               </div>
               <div>
-                <label htmlFor="vol-message" className="block text-white/60 text-xs font-medium mb-1.5">Message (Optional)</label>
-                <textarea id="vol-message" className="input-dark resize-none" rows={3} placeholder="Tell us about your expertise..." value={volunteerForm.message} onChange={e => setVolunteerForm({ ...volunteerForm, message: e.target.value })} />
+                <label htmlFor="vol-message" className="block text-gray-600 text-xs font-medium mb-1.5">Message (Optional)</label>
+                <textarea id="vol-message" className="input-light resize-none" rows={3} placeholder="Tell us about your expertise..." value={volunteerForm.message} onChange={e => setVolunteerForm({ ...volunteerForm, message: e.target.value })} />
               </div>
-              <button type="submit" disabled={loading} className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-purple-700 to-purple-600 hover:shadow-glow-purple hover:-translate-y-0.5 transition-all disabled:opacity-50">
+              <button type="submit" disabled={loading} className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-white bg-rose-700 hover:bg-rose-800 transition-colors disabled:opacity-50">
                 {loading ? <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" aria-hidden="true" /> : <Users className="w-4 h-4" aria-hidden="true" />}
                 Submit Application
               </button>
@@ -235,37 +233,36 @@ export default function SupportPage() {
       </section>
 
       {/* Sponsorship */}
-      <section className="py-20 relative" id="sponsor" aria-label="Sponsorship tiers">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1a0533] to-[#0a0015]" aria-hidden="true" />
-        <div className="container-custom relative z-10">
-          <div className="text-center mb-14">
-            <p className="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-3">Corporate Partnerships</p>
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-white">
-              Sponsorship <span className="text-gradient-gold italic">Opportunities</span>
+      <section className="py-32 bg-white" id="sponsor" aria-label="Sponsorship tiers">
+        <div className="container-custom">
+          <div className="text-center mb-20">
+            <p className="text-rose-700 text-sm font-semibold uppercase tracking-widest mb-3">Corporate Partnerships</p>
+            <h2 className="font-display font-bold text-4xl md:text-5xl text-gray-900">
+              Sponsorship <span className="text-rose-700 italic">Opportunities</span>
             </h2>
-            <p className="text-white/50 mt-4 max-w-xl mx-auto">Partner with HER Circle to reach hundreds of ambitious women while supporting a mission that matters.</p>
+            <p className="text-gray-500 mt-4 max-w-xl mx-auto">Partner with HER Circle to reach hundreds of ambitious women while supporting a mission that matters.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {sponsorshipTiers.map(({ name, amount, perks }) => (
-              <div key={name} className={`glass rounded-2xl p-7 border card-hover ${name === 'Gold' ? 'border-gold-400/40 bg-gradient-to-br from-gold-400/10 to-transparent' : 'border-white/10'} relative`}>
+              <div key={name} className={`bg-white border-2 rounded-2xl p-7 hover:shadow-md transition-shadow ${name === 'Gold' ? 'border-amber-300 shadow-sm' : 'border-gray-100 shadow-sm'} relative`}>
                 {name === 'Gold' && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-gold-400/20 text-gold-400 border border-gold-400/30">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                     <Star className="w-3 h-3" aria-hidden="true" /> Most Popular
                   </div>
                 )}
-                <div className="text-xl font-bold text-white mb-1">{name}</div>
-                <div className="font-display font-bold text-3xl text-gradient-gold mb-5">${amount.toLocaleString()}</div>
+                <div className="text-xl font-bold text-gray-900 mb-1">{name}</div>
+                <div className="font-display font-bold text-3xl text-rose-700 mb-5">${amount.toLocaleString()}</div>
                 <div className="space-y-2 mb-6">
                   {perks.map(p => (
-                    <div key={p} className="flex items-center gap-2 text-xs text-white/60">
-                      <CheckCircle className="w-3 h-3 text-gold-400 shrink-0" aria-hidden="true" />
+                    <div key={p} className="flex items-center gap-2 text-xs text-gray-600">
+                      <CheckCircle className="w-3 h-3 text-rose-700 shrink-0" aria-hidden="true" />
                       {p}
                     </div>
                   ))}
                 </div>
                 <button
                   onClick={() => toast('Sponsorship inquiry received! We\'ll contact you shortly.', 'success')}
-                  className="w-full py-2.5 rounded-full text-sm font-semibold border border-white/20 text-white/70 hover:border-gold-400/40 hover:text-gold-400 transition-all"
+                  className="w-full py-2.5 rounded-full text-sm font-semibold border-2 border-gray-200 text-gray-600 hover:border-rose-300 hover:text-rose-700 transition-all"
                 >
                   Inquire
                 </button>

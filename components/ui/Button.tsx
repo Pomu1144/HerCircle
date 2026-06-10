@@ -13,11 +13,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const base = 'inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed'
 
     const variants = {
-      primary: 'bg-gradient-to-r from-purple-800 to-purple-600 text-white shadow-purple hover:shadow-glow-purple hover:-translate-y-0.5',
-      gold: 'bg-gradient-to-r from-gold-400 to-gold-300 text-purple-950 shadow-gold hover:shadow-glow-gold hover:-translate-y-0.5',
-      outline: 'border-2 border-purple-700 text-purple-300 hover:bg-purple-900/30 hover:border-purple-500',
-      ghost: 'text-white/70 hover:text-white hover:bg-white/10',
-      danger: 'bg-red-600 text-white hover:bg-red-700 hover:-translate-y-0.5',
+      primary: 'bg-rose-700 text-white hover:bg-rose-800',
+      gold: 'bg-amber-700 text-white hover:bg-amber-800',
+      outline: 'border-2 border-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-50',
+      ghost: 'text-gray-600 hover:text-gray-900 hover:bg-gray-100',
+      danger: 'bg-red-600 text-white hover:bg-red-700',
     }
 
     const sizes = {

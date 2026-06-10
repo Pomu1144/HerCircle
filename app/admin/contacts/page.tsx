@@ -132,7 +132,7 @@ export default function AdminContactsPage() {
         <button
           onClick={handleExport}
           disabled={exporting}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-purple-950 bg-gradient-to-r from-gold-400 to-gold-300 hover:shadow-glow-gold transition-all disabled:opacity-60 text-sm"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-white bg-rose-700 hover:bg-rose-800 transition-all disabled:opacity-60 text-sm"
           aria-label="Export contacts to Excel"
         >
           {exporting ? <span className="w-4 h-4 border-2 border-purple-950 border-t-transparent rounded-full animate-spin" aria-hidden="true" /> : <Download className="w-4 h-4" aria-hidden="true" />}
